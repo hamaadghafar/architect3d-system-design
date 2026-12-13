@@ -6,6 +6,7 @@ import { MODULE5_SCENES } from './module5/entries';
 import { MODULE6_SCENES } from './module6/entries';
 import { MODULE7_SCENES } from './module7/entries';
 import { MODULE8_SCENES } from './module8/entries';
+import { MODULE9_SCENES } from './module9/entries';
 import { PublicCloudScene } from './module1/PublicCloudScene';
 import { PrivateCloudScene } from './module1/PrivateCloudScene';
 import { HybridCloudScene } from './module1/HybridCloudScene';
@@ -290,4 +291,5 @@ export const SCENES: Record<SceneId, SceneEntry> = {
   ...MODULE6_SCENES,
   ...MODULE7_SCENES,
   ...MODULE8_SCENES,
+  ...MODULE9_SCENES,
 };

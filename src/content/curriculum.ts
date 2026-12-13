@@ -7,6 +7,8 @@ import { module5Topics } from './module5';
 import { module6Topics } from './module6';
 import { module7Topics } from './module7';
 import { module8Topics } from './module8';
+import { module9Topics } from './module9';
+import { module10Topics } from './module10';
 
 export const CURRICULUM: CurriculumModule[] = [
   {
@@ -90,6 +92,26 @@ export const CURRICULUM: CurriculumModule[] = [
     status: 'ready',
     topics: module8Topics,
     planned: [],
+  },
+  {
+    id: 'm9',
+    number: 9,
+    title: 'Observability & Operations',
+    short: 'Observability',
+    description: 'Logs, metrics and distributed traces with OpenTelemetry, SLIs, SLOs, error budgets and alerts that page only for real problems.',
+    status: 'ready',
+    topics: module9Topics,
+    planned: ['Incident response & postmortems', 'Deployments: blue-green & canary'],
+  },
+  {
+    id: 'm10',
+    number: 10,
+    title: 'Security & Identity',
+    short: 'Security',
+    description: 'OAuth 2.0 and OpenID Connect sign-in, JWT access tokens, zero trust access and least-privilege IAM for people and services.',
+    status: 'ready',
+    topics: module10Topics,
+    planned: ['Secrets management & encryption', 'DDoS protection & WAF'],
   },
 ];
 

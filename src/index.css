@@ -1,8 +1,389 @@
 @import "tailwindcss";
 
+/* =====================================================================================
+ * Architect3D design tokens · palette "Ink & Harbor"
+ *
+ * Audience: learners reading long-form technical content and switching into 3D labs.
+ * Goal: calm, trustworthy, studious. One primary accent; every other hue has one job.
+ *
+ * Components use Tailwind's slate / cyan / sky / violet / emerald / amber / rose classes.
+ * Those scales are redefined here, so the whole app re-themes from this one file:
+ *   slate   -> ink neutrals        surfaces (900/950), borders (700/800), text (50–500)
+ *   cyan    -> harbor blue         PRIMARY: links, buttons, focus, "Learn"
+ *   sky     -> sea teal            secondary accent: Tools
+ *   violet  -> muted gold          "Build" (Studio, Builder), highlights, tips
+ *   emerald -> calm green          success, progress, "Practice"
+ *   amber   -> terracotta          warnings
+ *   rose    -> muted red           errors / failures only
+ * Text roles (dark & light both meet WCAG 2.2 AA on the canvas and on cards):
+ *   slate-50/100 headings · slate-200/300 body · slate-400 secondary · slate-500 captions (≥ 4.5:1)
+ *   slate-600 is decorative only (icons, dividers) — never body text.
+ * Semantic tokens (primary, on-primary, success, danger, accent) are used by .btn-* and ui/ components.
+ * ===================================================================================== */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+
+  /* ---- Type scale (9 steps). Body reading text = lg (17px / 1.75). ---- */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.84375rem;
+  --text-sm--line-height: 1.25rem;
+  --text-md: 0.9375rem;
+  --text-md--line-height: 1.5rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.625rem;
+  --text-lg: 1.0625rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: 2.625rem;
+
+  /* ---- Radii: lg = controls, xl = buttons & inner cards, 2xl = cards & panels ---- */
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+
+  /* ---- Elevation: soft, low-contrast shadows; no glows ---- */
+  --shadow-card: 0 1px 2px rgb(8 12 20 / 0.18), 0 4px 16px -6px rgb(8 12 20 / 0.28);
+  --shadow-pop: 0 12px 40px -8px rgb(8 12 20 / 0.5), 0 2px 6px rgb(8 12 20 / 0.25);
+
+  /* ---- Layout widths ---- */
+  --container-page: 72rem; /* 1152px: every navbar page */
+  --container-prose: 46rem; /* ~75 characters: reading column */
+
+  /* ---- Semantic colours (dark) ---- */
+  --color-canvas: #0f1522;
+  --color-canvas-raised: #151d2c;
+  --color-primary: #769cf1;
+  --color-primary-hover: #9bb9f8;
+  --color-on-primary: #0d1320;
+  --color-accent: #d6aa4f;
+  --color-accent-hover: #e2c272;
+  --color-on-accent: #1d1406;
+  --color-success: #55b98b;
+  --color-success-hover: #7fd0aa;
+  --color-on-success: #0b1a13;
+  --color-danger: #e27a7a;
+  --color-danger-hover: #ee9f9f;
+  --color-on-danger: #1f0b0b;
+
+  --color-slate-50: #f5f7fa;
+  --color-slate-100: #e9edf3;
+  --color-slate-200: #d5dbe5;
+  --color-slate-300: #b7c0ce;
+  --color-slate-400: #9aa5b8;
+  --color-slate-500: #808ca1;
+  --color-slate-600: #616c80;
+  --color-slate-700: #3d4759;
+  --color-slate-800: #283244;
+  --color-slate-900: #1a2333;
+  --color-slate-950: #121a28;
+
+  --color-cyan-50: #eef3ff;
+  --color-cyan-100: #dde7fe;
+  --color-cyan-200: #c2d4fc;
+  --color-cyan-300: #9bb9f8;
+  --color-cyan-400: #769cf1;
+  --color-cyan-500: #5a82e6;
+  --color-cyan-600: #4469cf;
+  --color-cyan-700: #3754ab;
+  --color-cyan-800: #2f4789;
+  --color-cyan-900: #2a3d6c;
+  --color-cyan-950: #1b2645;
+
+  --color-sky-50: #edfafa;
+  --color-sky-100: #d3f1f2;
+  --color-sky-200: #ade3e5;
+  --color-sky-300: #80cfd3;
+  --color-sky-400: #57b6bc;
+  --color-sky-500: #3c9aa2;
+  --color-sky-600: #307d86;
+  --color-sky-700: #2b656e;
+  --color-sky-800: #28535b;
+  --color-sky-900: #24464d;
+  --color-sky-950: #132b30;
+
+  --color-violet-50: #fbf7ec;
+  --color-violet-100: #f5ebcd;
+  --color-violet-200: #ecd89e;
+  --color-violet-300: #e2c272;
+  --color-violet-400: #d6aa4f;
+  --color-violet-500: #c08f36;
+  --color-violet-600: #a3742b;
+  --color-violet-700: #835a26;
+  --color-violet-800: #6b4924;
+  --color-violet-900: #5a3e22;
+  --color-violet-950: #33210f;
+
+  --color-emerald-50: #eefaf4;
+  --color-emerald-100: #d4f2e3;
+  --color-emerald-200: #ace4c9;
+  --color-emerald-300: #7fd0aa;
+  --color-emerald-400: #55b98b;
+  --color-emerald-500: #3a9d72;
+  --color-emerald-600: #2e7f5d;
+  --color-emerald-700: #29664d;
+  --color-emerald-800: #255241;
+  --color-emerald-900: #214437;
+  --color-emerald-950: #10271f;
+
+  --color-amber-50: #fdf4ee;
+  --color-amber-100: #fae5d6;
+  --color-amber-200: #f4c9ab;
+  --color-amber-300: #eca97c;
+  --color-amber-400: #e08c58;
+  --color-amber-500: #cf713d;
+  --color-amber-600: #b05a30;
+  --color-amber-700: #8d462a;
+  --color-amber-800: #713a27;
+  --color-amber-900: #5d3224;
+  --color-amber-950: #331811;
+
+  --color-rose-50: #fdf2f2;
+  --color-rose-100: #fbe2e2;
+  --color-rose-200: #f6c4c4;
+  --color-rose-300: #ee9f9f;
+  --color-rose-400: #e27a7a;
+  --color-rose-500: #cf5c5c;
+  --color-rose-600: #b24545;
+  --color-rose-700: #913838;
+  --color-rose-800: #763232;
+  --color-rose-900: #622d2d;
+  --color-rose-950: #371515;
+
+  --color-fuchsia-50: #f8f2fb;
+  --color-fuchsia-100: #f0e1f6;
+  --color-fuchsia-200: #e2c4ec;
+  --color-fuchsia-300: #cfa0de;
+  --color-fuchsia-400: #b97fcb;
+  --color-fuchsia-500: #9e62b2;
+  --color-fuchsia-600: #834d95;
+  --color-fuchsia-700: #6a3f79;
+  --color-fuchsia-800: #573663;
+  --color-fuchsia-900: #482e52;
+  --color-fuchsia-950: #2a1730;
+
+  --color-pink-50: #fcf2f6;
+  --color-pink-100: #f8e1eb;
+  --color-pink-200: #f0c3d6;
+  --color-pink-300: #e49dba;
+  --color-pink-400: #d57a9e;
+  --color-pink-500: #bf5d84;
+  --color-pink-600: #a1486b;
+  --color-pink-700: #823b57;
+  --color-pink-800: #6b3349;
+  --color-pink-900: #5a2d3f;
+  --color-pink-950: #331622;
+}
+
+/* ---------- Light reading theme: tuned (not merely inverted) so every text role keeps AA contrast. ---------- */
+.theme-light {
+  color-scheme: light;
+  --color-canvas: #f7f8fa;
+  --color-canvas-raised: #fcfcfd;
+  --color-primary: #3d61c4;
+  --color-primary-hover: #3354ab;
+  --color-on-primary: #fbfcfe;
+  --color-accent: #8a6224;
+  --color-accent-hover: #73511e;
+  --color-on-accent: #fffdf7;
+  --color-success: #2b7a58;
+  --color-success-hover: #23664a;
+  --color-on-success: #f7fdf9;
+  --color-danger: #b24545;
+  --color-danger-hover: #973a3a;
+  --color-on-danger: #fffafa;
+  --shadow-card: 0 1px 2px rgb(30 40 60 / 0.06), 0 4px 14px -6px rgb(30 40 60 / 0.12);
+  --shadow-pop: 0 14px 40px -10px rgb(30 40 60 / 0.25), 0 2px 6px rgb(30 40 60 / 0.08);
+
+  --color-slate-50: #0f1520;
+  --color-slate-100: #182030;
+  --color-slate-200: #243043;
+  --color-slate-300: #344055;
+  --color-slate-400: #475367;
+  --color-slate-500: #5a6679;
+  --color-slate-600: #8e98a9;
+  --color-slate-700: #c6cdd8;
+  --color-slate-800: #dfe3ea;
+  --color-slate-900: #eef0f4;
+  --color-slate-950: #fafbfc;
+
+  --color-cyan-50: #1b2645;
+  --color-cyan-100: #2a3d6c;
+  --color-cyan-200: #2f4789;
+  --color-cyan-300: #3754ab;
+  --color-cyan-400: #3d61c4;
+  --color-cyan-500: #5a82e6;
+  --color-cyan-600: #769cf1;
+  --color-cyan-700: #9bb9f8;
+  --color-cyan-800: #c2d4fc;
+  --color-cyan-900: #dde7fe;
+  --color-cyan-950: #eef3ff;
+
+  --color-sky-50: #132b30;
+  --color-sky-100: #24464d;
+  --color-sky-200: #28535b;
+  --color-sky-300: #2b656e;
+  --color-sky-400: #2c7179;
+  --color-sky-500: #3c9aa2;
+  --color-sky-600: #57b6bc;
+  --color-sky-700: #80cfd3;
+  --color-sky-800: #ade3e5;
+  --color-sky-900: #d3f1f2;
+  --color-sky-950: #edfafa;
+
+  --color-violet-50: #33210f;
+  --color-violet-100: #5a3e22;
+  --color-violet-200: #6b4924;
+  --color-violet-300: #7d5623;
+  --color-violet-400: #8a6224;
+  --color-violet-500: #c08f36;
+  --color-violet-600: #d6aa4f;
+  --color-violet-700: #e2c272;
+  --color-violet-800: #ecd89e;
+  --color-violet-900: #f5ebcd;
+  --color-violet-950: #fbf7ec;
+
+  --color-emerald-50: #10271f;
+  --color-emerald-100: #214437;
+  --color-emerald-200: #255241;
+  --color-emerald-300: #29664d;
+  --color-emerald-400: #2b7a58;
+  --color-emerald-500: #3a9d72;
+  --color-emerald-600: #55b98b;
+  --color-emerald-700: #7fd0aa;
+  --color-emerald-800: #ace4c9;
+  --color-emerald-900: #d4f2e3;
+  --color-emerald-950: #eefaf4;
+
+  --color-amber-50: #331811;
+  --color-amber-100: #5d3224;
+  --color-amber-200: #713a27;
+  --color-amber-300: #8d462a;
+  --color-amber-400: #a04f2c;
+  --color-amber-500: #cf713d;
+  --color-amber-600: #e08c58;
+  --color-amber-700: #eca97c;
+  --color-amber-800: #f4c9ab;
+  --color-amber-900: #fae5d6;
+  --color-amber-950: #fdf4ee;
+
+  --color-rose-50: #371515;
+  --color-rose-100: #622d2d;
+  --color-rose-200: #763232;
+  --color-rose-300: #913838;
+  --color-rose-400: #a83f3f;
+  --color-rose-500: #cf5c5c;
+  --color-rose-600: #e27a7a;
+  --color-rose-700: #ee9f9f;
+  --color-rose-800: #f6c4c4;
+  --color-rose-900: #fbe2e2;
+  --color-rose-950: #fdf2f2;
+
+  --color-fuchsia-50: #2a1730;
+  --color-fuchsia-100: #482e52;
+  --color-fuchsia-200: #573663;
+  --color-fuchsia-300: #6a3f79;
+  --color-fuchsia-400: #834d95;
+  --color-fuchsia-500: #9e62b2;
+  --color-fuchsia-600: #b97fcb;
+  --color-fuchsia-700: #cfa0de;
+  --color-fuchsia-800: #e2c4ec;
+  --color-fuchsia-900: #f0e1f6;
+  --color-fuchsia-950: #f8f2fb;
+
+  --color-pink-50: #331622;
+  --color-pink-100: #5a2d3f;
+  --color-pink-200: #6b3349;
+  --color-pink-300: #823b57;
+  --color-pink-400: #a1486b;
+  --color-pink-500: #bf5d84;
+  --color-pink-600: #d57a9e;
+  --color-pink-700: #e49dba;
+  --color-pink-800: #f0c3d6;
+  --color-pink-900: #f8e1eb;
+  --color-pink-950: #fcf2f6;
+}
+
+/* =====================================================================================
+ * Buttons. One shape, four intents. Sizes come from padding/text utilities at the call site
+ * (or the <Button> component). Flat colour, clear hover/active, global focus ring, no glows.
+ * ===================================================================================== */
+@utility btn {
+  /* Behaviour only — layout, radius, size and weight come from utilities so nothing fights them. */
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.1s ease;
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+@utility btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  &:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+  }
+}
+@utility btn-accent {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  &:hover:not(:disabled) {
+    background-color: var(--color-accent-hover);
+  }
+}
+@utility btn-success {
+  background-color: var(--color-success);
+  color: var(--color-on-success);
+  &:hover:not(:disabled) {
+    background-color: var(--color-success-hover);
+  }
+}
+@utility btn-danger {
+  background-color: var(--color-danger);
+  color: var(--color-on-danger);
+  &:hover:not(:disabled) {
+    background-color: var(--color-danger-hover);
+  }
+}
+@utility btn-secondary {
+  border: 1px solid var(--color-slate-700);
+  background-color: color-mix(in oklab, var(--color-slate-900) 60%, transparent);
+  color: var(--color-slate-100);
+  &:hover:not(:disabled) {
+    border-color: var(--color-slate-600);
+    background-color: var(--color-slate-800);
+  }
+}
+@utility btn-ghost {
+  color: var(--color-slate-300);
+  &:hover:not(:disabled) {
+    background-color: color-mix(in oklab, var(--color-slate-800) 70%, transparent);
+    color: var(--color-slate-100);
+  }
+}
+
+/* Eyebrow / overline label: used sparingly above page titles. */
+@utility eyebrow {
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 html,
@@ -13,30 +394,43 @@ body,
 
 html {
   scroll-behavior: smooth;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  background: #0b1120;
-  color: #e2e8f0;
+  background: var(--color-canvas);
+  color: var(--color-slate-200);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
   color-scheme: dark;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-cyan-500) 35%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
-/* Thin dark scrollbars */
+/* Thin scrollbars */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #1e293b transparent;
+  scrollbar-color: var(--color-slate-700) transparent;
 }
 
-/* ---------- 3D labels rendered through drei <Html> ---------- */
-/* One short name per node: text-xs font-medium px-2.5 py-1 rounded-md bg-slate-950/90 border-slate-700/80 */
+/* ---------- 3D labels rendered through drei <Html> (3D scenes are always dark) ---------- */
 .node-label {
   pointer-events: none;
   user-select: none;
@@ -47,19 +441,19 @@ body {
   font-weight: 500;
   padding: 4px 10px;
   border-radius: 6px;
-  color: #e2e8f0;
-  background: rgba(2, 6, 23, 0.9);
-  border: 1px solid rgba(51, 65, 85, 0.8);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  color: #e9edf3;
+  background: rgba(15, 21, 34, 0.9);
+  border: 1px solid rgba(61, 71, 89, 0.85);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 .node-label.is-active {
-  border-color: rgba(34, 211, 238, 0.9);
-  box-shadow: 0 0 16px rgba(34, 211, 238, 0.4);
+  border-color: rgba(118, 156, 241, 0.9);
+  box-shadow: 0 0 0 3px rgba(118, 156, 241, 0.2);
 }
 .node-label.is-failed {
-  border-color: rgba(239, 68, 68, 0.9);
-  color: #fecaca;
+  border-color: rgba(226, 122, 122, 0.9);
+  color: #f6c4c4;
 }
 .link-down {
   pointer-events: none;
@@ -70,9 +464,9 @@ body {
   border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
-  color: #fecaca;
-  background: rgba(127, 29, 29, 0.9);
-  border: 1px solid #ef4444;
+  color: #f6c4c4;
+  background: rgba(98, 45, 45, 0.92);
+  border: 1px solid #e27a7a;
 }
 .zone-label {
   pointer-events: none;
@@ -86,11 +480,11 @@ body {
 }
 .zone-label .zsub {
   display: block;
-  font-size: 9.5px;
+  font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.02em;
   text-transform: none;
-  opacity: 0.75;
+  opacity: 0.8;
 }
 .link-label {
   pointer-events: none;
@@ -100,12 +494,12 @@ body {
   font-size: 10px;
   padding: 1px 6px;
   border-radius: 4px;
-  background: rgba(4, 6, 12, 0.75);
+  background: rgba(15, 21, 34, 0.8);
 }
 
 /* ---------- Rich text in curriculum ---------- */
 .rich strong {
-  color: #f1f5f9;
+  color: var(--color-slate-100);
   font-weight: 600;
 }
 .rich code {
@@ -113,6 +507,60 @@ body {
   font-size: 0.85em;
   padding: 1px 5px;
   border-radius: 4px;
-  background: rgba(56, 189, 248, 0.1);
-  color: #7dd3fc;
+  background: color-mix(in oklab, var(--color-cyan-500) 12%, transparent);
+  color: var(--color-cyan-300);
+}
+
+/* Light reading theme: body background for overscroll; 3D full-screen pages set their own background. */
+html.page-light body {
+  background: #f7f8fa;
+  color: #243043;
+  color-scheme: light;
+}
+html.page-light * {
+  scrollbar-color: #c6cdd8 transparent;
+}
+
+/* Visible keyboard focus everywhere (2px ring + offset, WCAG 2.2 focus appearance). */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@keyframes a3d-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-pop {
+  animation: a3d-pop 0.18s ease-out;
+}
+
+@keyframes a3d-fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-menu {
+  animation: a3d-fade-down 0.14s ease-out;
+}
+
+/* Floating panel over a 3D scene (scenes are always dark). Border colour is set at the call site. */
+@utility panel {
+  border-width: 1px;
+  border-radius: var(--radius-2xl);
+  background-color: color-mix(in oklab, var(--color-slate-950) 90%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-pop);
 }

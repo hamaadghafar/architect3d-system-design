@@ -54,6 +54,10 @@ export interface ServerNodeProps {
   labelSize?: number;
   /** Hide the label when the node faces away from the camera (nodes on a globe). */
   faceCenter?: Vec3;
+  /** Custom click handler (e.g. the Architecture Builder); replaces the default select-and-focus. */
+  onSelect?: () => void;
+  /** Externally controlled highlight (selected in a builder, flagged by the advisor). */
+  highlighted?: boolean;
 }
 
 /** Global size boost so components read clearly at overview distance. */
@@ -345,6 +349,8 @@ export function ServerNode({
   showLabel = true,
   labelSize = 24,
   faceCenter,
+  onSelect,
+  highlighted = false,
 }: ServerNodeProps) {
   const camera = useThree((s) => s.camera);
   const labelRef = useRef<HTMLDivElement>(null);
@@ -354,7 +360,8 @@ export function ServerNode({
   const spinRef = useRef<THREE.Group>(null);
   const ringRef = useRef<THREE.Mesh>(null);
   const [hovered, setHovered] = useState(false);
-  const selected = useSystemStore((s) => s.selectedNode?.id === id);
+  const storeSelected = useSystemStore((s) => s.selectedNode?.id === id);
+  const selected = storeSelected || highlighted;
   const selectNode = useSystemStore((s) => s.selectNode);
   const setHoveredNode = useSystemStore((s) => s.setHoveredNode);
   const spread = useSpread();
@@ -465,7 +472,8 @@ export function ServerNode({
 
   const onClick = (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation();
-    selectNode(info(), pos);
+    if (onSelect) onSelect();
+    else selectNode(info(), pos);
   };
 
   // One short name per node; specs (sublabel, status) go to the inspector pill.

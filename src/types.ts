@@ -40,7 +40,10 @@ export type SceneId =
   | 'url-shortener'
   | 'video-streaming'
   | 'ride-matching'
-  | 'chat';
+  | 'chat'
+  | 'observability'
+  | 'oauth-oidc'
+  | 'zero-trust';
 
 export interface FollowUp {
   q: string;

@@ -13,25 +13,25 @@ export function SceneStage({ children, spread = 1 }: { children: ReactNode; spre
   const autoRotate = useSystemStore((s) => s.autoRotate);
   return (
     <>
-      <color attach="background" args={['#0B1120']} />
-      <fog attach="fog" args={['#0B1120', 75, 190]} />
+      <color attach="background" args={['#0A1020']} />
+      <fog attach="fog" args={['#0A1020', 75, 190]} />
       <ambientLight intensity={0.85} />
-      <hemisphereLight args={['#bae6fd', '#0b1220', 0.7]} />
+      <hemisphereLight args={['#bfdbfe', '#0a1020', 0.7]} />
       <directionalLight position={[10, 20, 12]} intensity={1.8} />
-      <directionalLight position={[-12, 10, -10]} intensity={0.7} color="#c4b5fd" />
-      <directionalLight position={[0, -12, 6]} intensity={0.45} color="#7dd3fc" />
-      <pointLight position={[-14, 9, -6]} intensity={70} distance={50} color="#38bdf8" />
-      <pointLight position={[14, 7, 9]} intensity={55} distance={50} color="#a855f7" />
+      <directionalLight position={[-12, 10, -10]} intensity={0.7} color="#fde68a" />
+      <directionalLight position={[0, -12, 6]} intensity={0.45} color="#93c5fd" />
+      <pointLight position={[-14, 9, -6]} intensity={70} distance={50} color="#3b82f6" />
+      <pointLight position={[14, 7, 9]} intensity={55} distance={50} color="#facc15" />
 
       <Grid
         position={[0, 0, 0]}
         args={[160, 160]}
         cellSize={1}
         cellThickness={0.5}
-        cellColor="#0f2a3d"
+        cellColor="#13233f"
         sectionSize={5}
         sectionThickness={1}
-        sectionColor="#1a5577"
+        sectionColor="#1e3a8a"
         fadeDistance={130}
         fadeStrength={1.6}
         side={THREE.DoubleSide}
